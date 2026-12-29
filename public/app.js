@@ -1,8 +1,8 @@
 (() => {
   const STORAGE_KEYS = {
-    listings: "bazaarly_listings_v1",
-    saved: "bazaarly_saved_v1",
-    chats: "bazaarly_chats_v1"
+    listings: "otx_listings_v1",
+    saved: "otx_saved_v1",
+    chats: "otx_chats_v1"
   };
 
   const state = {
@@ -99,9 +99,9 @@
       const savedListings = localStorage.getItem(STORAGE_KEYS.listings);
       state.listings = savedListings
         ? JSON.parse(savedListings)
-        : structuredClone(window.BAZAARLY_SEED_LISTINGS);
+        : structuredClone(window.OTX_SEED_LISTINGS);
     } catch {
-      state.listings = structuredClone(window.BAZAARLY_SEED_LISTINGS);
+      state.listings = structuredClone(window.OTX_SEED_LISTINGS);
     }
 
     try {
@@ -178,7 +178,7 @@
   }
 
   function getCategoryLabel(id) {
-    const found = window.BAZAARLY_CATEGORIES.find((c) => c.id === id);
+    const found = window.OTX_CATEGORIES.find((c) => c.id === id);
     return found ? found.label : id;
   }
 
@@ -210,7 +210,7 @@
   }
 
   function renderCategories() {
-    el.categoryBar.innerHTML = window.BAZAARLY_CATEGORIES.map(
+    el.categoryBar.innerHTML = window.OTX_CATEGORIES.map(
       (cat) => `
         <button
           type="button"
@@ -227,12 +227,12 @@
   }
 
   function renderFooterLinks() {
-    el.footerCities.innerHTML = window.BAZAARLY_CITIES.map(
+    el.footerCities.innerHTML = window.OTX_CITIES.map(
       (city) =>
         `<li><button type="button" class="footer-link" data-footer-city="${escapeHtml(city)}">${escapeHtml(city)}</button></li>`
     ).join("");
 
-    el.footerCategories.innerHTML = window.BAZAARLY_CATEGORIES.filter((c) => c.id !== "all")
+    el.footerCategories.innerHTML = window.OTX_CATEGORIES.filter((c) => c.id !== "all")
       .map(
         (cat) =>
           `<li><button type="button" class="footer-link" data-footer-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button></li>`
@@ -344,7 +344,7 @@
   }
 
   function buildEditorialVisual(item) {
-    const cat = window.BAZAARLY_CATEGORIES.find((c) => c.id === item.category);
+    const cat = window.OTX_CATEGORIES.find((c) => c.id === item.category);
     const visualClass = item.category === "services" ? "cat-services" : "cat-jobs";
     return `
       <div class="card-editorial-visual ${visualClass}">

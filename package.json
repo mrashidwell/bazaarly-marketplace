@@ -1,8 +1,8 @@
 {
-  "name": "bazaarly-marketplace",
+  "name": "otx-online-tijarat-exchange",
   "version": "1.0.0",
   "private": true,
-  "description": "OLX-style local classifieds marketplace prototype ready for single-service deployment on Render or Railway.",
+  "description": "Online Tijarat Exchange (OTx) — OLX-style local classifieds marketplace prototype ready for GitHub Pages, Render, and Railway.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

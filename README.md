@@ -1,6 +1,6 @@
-# Bazaarly — Local Classifieds Marketplace
+# OTx — Online Tijarat Exchange
 
-An OLX-style classifieds marketplace prototype built with semantic HTML, Vanilla CSS, Vanilla JS, and a zero-dependency Node.js server ready for single-service deployment on **Render** or **Railway**.
+An OLX-style local classifieds marketplace prototype built with semantic HTML, Vanilla CSS, Vanilla JS, and a zero-dependency Node.js server ready for **GitHub Pages**, **Render**, and **Railway**.
 
 ## What's Included
 
@@ -22,8 +22,8 @@ npm start
 Or with Docker:
 
 ```bash
-docker build -t bazaarly .
-docker run -p 3000:3000 bazaarly
+docker build -t otx-marketplace .
+docker run -p 3000:3000 otx-marketplace
 ```
 
 ## Deploy to GitHub Pages (Included)
@@ -36,14 +36,14 @@ This repo includes `.github/workflows/pages.yml`, which automatically deploys `.
 
 ## Deploy to Render (Free Starter Tier)
 
-1. Push this `bazaarly/` folder to a GitHub repository.
+1. Push this project to a GitHub repository.
 2. Sign in at [render.com](https://render.com) → **New** → **Blueprint** (or **Web Service**).
 3. Select your GitHub repo — Render automatically detects `render.yaml` and `Dockerfile` (Singapore region, `/health` check).
-4. Click **Deploy**. You'll get a live HTTPS URL like `https://bazaarly-marketplace.onrender.com`.
+4. Click **Deploy**. You'll get a live HTTPS URL like `https://otx-online-tijarat-exchange.onrender.com`.
 
 ## Deploy to Railway
 
-1. Push this `bazaarly/` folder to a GitHub repository.
+1. Push this project to a GitHub repository.
 2. Sign in at [railway.com](https://railway.com) → **New Project** → **Deploy from GitHub repo**.
 3. Select your repo — Railway automatically uses `railway.json` and `Dockerfile`.
 4. Under **Settings → Networking**, click **Generate Domain** to get a live HTTPS URL.

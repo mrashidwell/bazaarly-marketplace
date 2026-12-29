@@ -52,7 +52,7 @@ const server = http.createServer((req, res) => {
 
   if (reqPath === "/health") {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ status: "ok", app: "bazaarly", uptime: Math.round(process.uptime()) }));
+    res.end(JSON.stringify({ status: "ok", app: "otx", name: "Online Tijarat Exchange", uptime: Math.round(process.uptime()) }));
     return;
   }
 
@@ -77,5 +77,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Bazaarly marketplace running at http://${HOST}:${PORT}`);
+  console.log(`Online Tijarat Exchange (OTx) running at http://${HOST}:${PORT}`);
 });

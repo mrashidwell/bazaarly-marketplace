@@ -1,4 +1,4 @@
-window.BAZAARLY_CATEGORIES = [
+window.OTX_CATEGORIES = [
   {
     id: "all",
     label: "All Categories",
@@ -46,7 +46,7 @@ window.BAZAARLY_CATEGORIES = [
   }
 ];
 
-window.BAZAARLY_CITIES = [
+window.OTX_CITIES = [
   "Bengaluru",
   "Mumbai",
   "Delhi NCR",
@@ -59,7 +59,7 @@ window.BAZAARLY_CITIES = [
 
 const HOURS_AGO = (hours) => Date.now() - hours * 3600 * 1000;
 
-window.BAZAARLY_SEED_LISTINGS = [
+window.OTX_SEED_LISTINGS = [
   {
     id: "ad-suv-101",
     title: "2021 Compact SUV ZXi Petrol — Single Owner, Showroom Serviced",

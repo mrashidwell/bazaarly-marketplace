@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bazaarly-marketplace
+    name: otx-online-tijarat-exchange
     runtime: docker
     plan: free
     region: singapore
