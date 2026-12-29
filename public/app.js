@@ -96,6 +96,7 @@
     el.contactBackdrop = document.getElementById("contact-modal-backdrop");
     el.contactCloseBtn = document.getElementById("contact-close-btn");
     el.contactCopyBtn = document.getElementById("contact-copy-btn");
+    el.contactCopyEmailBtn = document.getElementById("contact-copy-email-btn");
     el.contactWaForm = document.getElementById("contact-wa-form");
     el.contactName = document.getElementById("contact-name");
     el.contactMessage = document.getElementById("contact-message");
@@ -1268,6 +1269,15 @@
         showToast("Number +91 94588 67103 copied");
       } catch {
         showToast("Call or WhatsApp: +91 94588 67103");
+      }
+    });
+
+    el.contactCopyEmailBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("Otx.query@gmail.com");
+        showToast("Email Otx.query@gmail.com copied");
+      } catch {
+        showToast("Email: Otx.query@gmail.com");
       }
     });
 

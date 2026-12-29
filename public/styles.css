@@ -1735,11 +1735,27 @@ textarea:focus-visible {
   color: var(--brand-teal);
 }
 
+.footer-contact-email {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.footer-contact-email:hover {
+  color: var(--brand-teal);
+}
+
 .footer-contact-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .footer-contact-pill {
@@ -1776,7 +1792,7 @@ textarea:focus-visible {
   padding: 20px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .contact-number-card {
@@ -1785,7 +1801,7 @@ textarea:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 16px 18px;
+  padding: 14px 18px;
   border-radius: var(--radius-md);
   background: var(--bg-page);
   border: 1px solid var(--border-light);
@@ -1803,17 +1819,28 @@ textarea:focus-visible {
 .contact-number-value {
   display: block;
   margin-top: 2px;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--brand-dark);
   text-decoration: none;
 }
 
+.contact-email-value {
+  font-size: 1.08rem;
+  word-break: break-all;
+}
+
 .contact-cta-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .contact-cta-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .contact-cta-row a {
@@ -1825,8 +1852,8 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 42px;
-  padding: 0 18px;
+  height: 40px;
+  padding: 0 14px;
   border: none;
   border-radius: var(--radius-sm);
   background: #1b8755;
