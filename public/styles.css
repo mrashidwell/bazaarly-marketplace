@@ -1711,6 +1711,150 @@ textarea:focus-visible {
   }
 }
 
+/* Contact Details & Modal */
+.footer-contact-block {
+  margin: 12px 0;
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+}
+
+.footer-contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--brand-dark);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.footer-contact-phone:hover {
+  color: var(--brand-teal);
+}
+
+.footer-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.footer-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.footer-contact-pill:hover {
+  border-color: var(--brand-teal);
+  color: var(--brand-teal);
+}
+
+.footer-contact-pill.wa-pill {
+  border-color: #b7e1cb;
+  background: #eaf7f0;
+  color: #166e44;
+}
+
+.footer-contact-pill.wa-pill:hover {
+  background: #daf1e4;
+}
+
+.contact-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-number-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+}
+
+.contact-number-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.contact-number-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+.contact-cta-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-cta-row a {
+  text-decoration: none;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: #1b8755;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.16s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #156e45;
+}
+
+.contact-wa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.contact-wa-form h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--brand-dark);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .listings-grid {

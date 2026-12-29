@@ -91,6 +91,14 @@
     el.footerCities = document.getElementById("footer-cities");
     el.footerCategories = document.getElementById("footer-categories");
     el.resetDemoBtn = document.getElementById("reset-demo-btn");
+    el.openContactBtn = document.getElementById("open-contact-btn");
+    el.footerContactBtn = document.getElementById("footer-contact-btn");
+    el.contactBackdrop = document.getElementById("contact-modal-backdrop");
+    el.contactCloseBtn = document.getElementById("contact-close-btn");
+    el.contactCopyBtn = document.getElementById("contact-copy-btn");
+    el.contactWaForm = document.getElementById("contact-wa-form");
+    el.contactName = document.getElementById("contact-name");
+    el.contactMessage = document.getElementById("contact-message");
     el.toastContainer = document.getElementById("toast-container");
   }
 
@@ -1237,10 +1245,53 @@
       showToast("Demo data restored");
     });
 
+    const openContactModal = () => {
+      el.contactBackdrop.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeContactModal = () => {
+      el.contactBackdrop.classList.add("hidden");
+      document.body.style.overflow = "";
+    };
+
+    el.openContactBtn?.addEventListener("click", openContactModal);
+    el.footerContactBtn?.addEventListener("click", openContactModal);
+    el.contactCloseBtn?.addEventListener("click", closeContactModal);
+    el.contactBackdrop?.addEventListener("click", (e) => {
+      if (e.target === el.contactBackdrop) closeContactModal();
+    });
+
+    el.contactCopyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("+919458867103");
+        showToast("Number +91 94588 67103 copied");
+      } catch {
+        showToast("Call or WhatsApp: +91 94588 67103");
+      }
+    });
+
+    el.contactWaForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (el.contactName?.value || "").trim();
+      const msg = (el.contactMessage?.value || "").trim();
+      const text = [
+        "Hi, I'm reaching out via Online Tijarat Exchange (OTx).",
+        name ? `Name: ${name}` : "",
+        msg ? `Message: ${msg}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const url = `https://wa.me/919458867103?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      closeContactModal();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!el.detailBackdrop.classList.contains("hidden")) closeDetailModal();
         if (!el.sellBackdrop.classList.contains("hidden")) closeSellModal();
+        if (el.contactBackdrop && !el.contactBackdrop.classList.contains("hidden")) closeContactModal();
       }
     });
   }
