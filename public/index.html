@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bazaarly — Local Classifieds Marketplace to Buy &amp; Sell in India</title>
+  <meta
+    name="description"
+    content="Buy and sell used cars, bikes, mobiles, laptops, furniture, apartments, jobs, and local services directly with neighbors across India. Zero commission on Bazaarly."
+  />
+  <meta property="og:title" content="Bazaarly — Buy &amp; Sell Locally Across India" />
+  <meta
+    property="og:description"
+    content="Browse verified neighborhood listings, chat directly with sellers, and post your own ad in seconds."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A2E36'/%3E%3Cpath d='M9 12h14l-1.2 12H10.2L9 12Z' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 12a3.5 3.5 0 0 1 7 0' fill='none' stroke='%23FF8A00' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="Bazaarly home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect width="32" height="32" rx="8" fill="#0A2E36" />
+            <path d="M9 12.5h14l-1.2 11.5H10.2L9 12.5Z" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M12.5 12.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="#FF8A00" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">Bazaarly</span>
+      </button>
+
+      <div class="search-shell" role="search">
+        <div class="location-picker">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <label for="location-select" class="sr-only">Filter by city</label>
+          <select id="location-select" aria-label="Select city">
+            <option value="all">All India</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+        </div>
+
+        <span class="search-divider" aria-hidden="true"></span>
+
+        <div class="search-input-wrap">
+          <svg class="icon-sm search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="search-input" class="sr-only">Search listings</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Find cars, phones, bikes, flats &amp; more..."
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear-btn hidden" id="search-clear-btn" aria-label="Clear search">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Account and actions">
+        <button type="button" class="nav-icon-btn" id="nav-chats-btn" data-view="chats" aria-label="Messages">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="nav-label">Chats</span>
+          <span class="nav-badge hidden" id="chats-count-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-icon-btn" id="nav-saved-btn" data-view="saved" aria-label="Saved ads">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="nav-label">Saved</span>
+          <span class="nav-badge hidden" id="saved-count-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-icon-btn" id="nav-myads-btn" data-view="myads" aria-label="My ads">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M7 8h10M7 12h6M7 16h8" />
+          </svg>
+          <span class="nav-label">My Ads</span>
+          <span class="nav-badge hidden" id="myads-count-badge">0</span>
+        </button>
+
+        <button type="button" class="btn-sell" id="open-sell-btn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Sell</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="category-bar">
+      <div class="container">
+        <div class="category-scroll" id="category-bar" role="tablist" aria-label="Browse categories"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <section class="intro-band" id="intro-band" aria-labelledby="hero-title">
+      <div class="container intro-inner">
+        <div class="intro-copy">
+          <h1 id="hero-title">Buy &amp; sell locally, zero commission</h1>
+          <p class="intro-subtitle">
+            Browse neighborhood ads across India, chat directly with owners, or post your own listing in under a minute.
+          </p>
+          <div class="quick-tags" aria-label="Popular searches">
+            <span class="quick-tags-label">Popular:</span>
+            <button type="button" class="quick-tag" data-query="SUV">SUV</button>
+            <button type="button" class="quick-tag" data-query="350">350cc Bike</button>
+            <button type="button" class="quick-tag" data-query="Phone">Smartphone</button>
+            <button type="button" class="quick-tag" data-query="Laptop">Laptop</button>
+            <button type="button" class="quick-tag" data-query="2BHK">2BHK Flat</button>
+            <button type="button" class="quick-tag" data-query="Sofa">Sofa</button>
+          </div>
+        </div>
+        <div class="intro-meta" aria-label="Marketplace highlights">
+          <div class="meta-stat">
+            <strong id="stat-total-ads">9</strong>
+            <span>Live ads</span>
+          </div>
+          <div class="meta-stat">
+            <strong>8</strong>
+            <span>Cities</span>
+          </div>
+          <div class="meta-stat">
+            <strong>0%</strong>
+            <span>Commission</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container view-section" id="marketplace-section" aria-label="Listings">
+      <div class="view-banner hidden" id="view-banner">
+        <div>
+          <h2 id="view-banner-title">Saved Ads</h2>
+          <p id="view-banner-desc">Ads you bookmarked while browsing.</p>
+        </div>
+        <button type="button" class="btn-outline" id="back-to-browse-btn">Back to all ads</button>
+      </div>
+
+      <div class="toolbar" id="filter-toolbar">
+        <div class="toolbar-left">
+          <p class="result-summary" id="result-summary">Showing 9 ads in All India</p>
+          <button type="button" class="link-reset hidden" id="clear-filters-btn">Clear filters</button>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="control-group">
+            <label for="price-filter">Price</label>
+            <select id="price-filter">
+              <option value="all">Any price</option>
+              <option value="0-15000">Under ₹15,000</option>
+              <option value="15000-100000">₹15,000 – ₹1 Lakh</option>
+              <option value="100000-1000000">₹1 Lakh – ₹10 Lakh</option>
+              <option value="1000000-999999999">₹10 Lakh+</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="condition-filter">Condition</label>
+            <select id="condition-filter">
+              <option value="all">All</option>
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-select">Sort</label>
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest first</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="listings-grid" aria-live="polite"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <h3 id="empty-state-title">No matching ads found</h3>
+        <p id="empty-state-desc">Try changing your city, category, or search term.</p>
+        <button type="button" class="btn-primary" id="empty-state-action">Reset filters</button>
+      </div>
+    </section>
+
+    <section class="container view-section hidden" id="chats-section" aria-labelledby="chats-heading">
+      <div class="view-banner">
+        <div>
+          <h2 id="chats-heading">Your Chats</h2>
+          <p>Direct conversations with sellers and buyers (saved locally in this browser).</p>
+        </div>
+        <button type="button" class="btn-outline" id="chats-back-btn">Back to all ads</button>
+      </div>
+      <div class="chats-list" id="chats-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#0A2E36" />
+            <path d="M9 12.5h14l-1.2 11.5H10.2L9 12.5Z" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M12.5 12.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="#FF8A00" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+          <strong>Bazaarly</strong>
+        </div>
+        <p>
+          Neighborhood classifieds prototype ready for single-service deployment on Render or Railway. Listings, favorites, and chats persist in your browser's local storage.
+        </p>
+        <button type="button" class="link-reset" id="reset-demo-btn">Reset demo data</button>
+      </div>
+
+      <div class="footer-col">
+        <h3>Popular Cities</h3>
+        <ul id="footer-cities"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Top Categories</h3>
+        <ul id="footer-categories"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Safety Tips</h3>
+        <ul class="safety-list">
+          <li>Meet in a bright, public location</li>
+          <li>Inspect items thoroughly before paying</li>
+          <li>Never send advance booking amounts</li>
+          <li>Verify RC &amp; bills for vehicles/phones</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Bazaarly Marketplace Prototype</span>
+        <span>Frontend Demo &bull; Docker / Render / Railway Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Listing Detail Modal -->
+  <div class="modal-backdrop hidden" id="detail-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal modal-lg" id="detail-modal">
+      <button type="button" class="modal-close" id="detail-close-btn" aria-label="Close listing details">&times;</button>
+      <div class="detail-layout" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Post / Edit Ad Modal -->
+  <div class="modal-backdrop hidden" id="sell-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title">
+    <div class="modal modal-md" id="sell-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="sell-modal-title">Post a Free Ad</h2>
+          <p class="modal-subtitle">Reach local buyers directly — saved instantly in your browser.</p>
+        </div>
+        <button type="button" class="modal-close" id="sell-close-btn" aria-label="Close post ad form">&times;</button>
+      </div>
+
+      <form id="sell-form" class="sell-form" novalidate>
+        <input type="hidden" id="edit-listing-id" value="" />
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ad-category">Category *</label>
+            <select id="ad-category" required>
+              <option value="cars">Cars</option>
+              <option value="bikes">Bikes</option>
+              <option value="mobiles">Mobiles</option>
+              <option value="electronics">Electronics</option>
+              <option value="furniture">Furniture</option>
+              <option value="properties">Properties</option>
+              <option value="jobs">Jobs</option>
+              <option value="services">Services</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="ad-condition">Condition *</label>
+            <select id="ad-condition" required>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="New">New</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="ad-title">Ad Title *</label>
+          <input
+            type="text"
+            id="ad-title"
+            maxlength="80"
+            placeholder="e.g., 2022 Honda Activa 6G, single owner, low km"
+            required
+          />
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-field">
+            <label for="ad-price">Price (₹) *</label>
+            <input type="number" id="ad-price" min="0" step="1" placeholder="e.g., 55000" required />
+          </div>
+
+          <div class="form-field">
+            <label for="ad-price-unit">Billing</label>
+            <select id="ad-price-unit">
+              <option value="">Total price</option>
+              <option value="/mo">Per month</option>
+              <option value="/visit">Per visit</option>
+            </select>
+          </div>
+
+          <div class="form-field checkbox-align">
+            <label class="checkbox-label" for="ad-negotiable">
+              <input type="checkbox" id="ad-negotiable" checked />
+              <span>Negotiable</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ad-city">City *</label>
+            <select id="ad-city" required>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Jaipur">Jaipur</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="ad-area">Neighborhood / Area *</label>
+            <input type="text" id="ad-area" maxlength="40" placeholder="e.g., Indiranagar" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="ad-highlights">Key Specs / Highlights</label>
+          <input
+            type="text"
+            id="ad-highlights"
+            maxlength="70"
+            placeholder="e.g., 2022 • 8,400 km • Petrol • Bill available"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="ad-description">Description *</label>
+          <textarea
+            id="ad-description"
+            rows="3"
+            maxlength="600"
+            placeholder="Include age, condition, reason for selling, and included accessories..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="ad-photos">Photos (up to 4 images)</label>
+          <div class="photo-uploader" id="photo-dropzone">
+            <input type="file" id="ad-photos" accept="image/*" multiple />
+            <div class="photo-uploader-copy">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span><strong>Click to upload photos</strong> or drag &amp; drop (auto-compressed)</span>
+            </div>
+          </div>
+          <div class="photo-preview-row" id="photo-preview-row"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ad-seller">Your Name *</label>
+            <input type="text" id="ad-seller" maxlength="40" placeholder="e.g., Aarav Sharma" required />
+          </div>
+
+          <div class="form-field">
+            <label for="ad-phone">Phone Number</label>
+            <input type="tel" id="ad-phone" maxlength="16" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <p class="form-error hidden" id="sell-form-error" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="sell-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="sell-submit-btn">Publish Ad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
